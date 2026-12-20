@@ -10,12 +10,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 P_CASES = os.path.join(HERE, "data", "cases.json")
 P_ARTS = os.path.join(HERE, "data", "criminal_procedure_articles.json")
 P_STUDY = os.path.join(HERE, "data", "study.json")
+P_LIN = os.path.join(HERE, "data", "lin_examples.json")
 P_FULL = sorted(glob.glob(os.path.join(HERE, "data", "cases_full", "part*.json")))
 OUT = os.path.join(HERE, "index.html")
 
 cases_doc = json.load(open(P_CASES, encoding="utf-8"))
 arts_doc = json.load(open(P_ARTS, encoding="utf-8"))
 study = json.load(open(P_STUDY, encoding="utf-8"))
+lin_doc = json.load(open(P_LIN, encoding="utf-8"))
 full = {}
 for p in P_FULL:
     full.update(json.load(open(p, encoding="utf-8")))
@@ -76,7 +78,17 @@ for c in cases_doc["cases"]:
         ARTICLE_CASES.setdefault(n, []).append(c["id"])
     CASES.append(c)
 
+CASE_IDS = {c["id"] for c in cases_doc["cases"]}
+for e in lin_doc["examples"]:
+    for n in e["statutes"]:
+        need(n, "lin/例" + e["id"])
+    for cid in e["mapped_cases"]:
+        if cid not in CASE_IDS:
+            sys.exit(f"[build] 實例題不存在：{cid}（lin/例{e['id']}）")
+
 DATA = {
+    "lin": lin_doc["examples"],
+    "lin_source": lin_doc["source"],
     "meta": cases_doc["meta"],
     "source": arts_doc.get("url", ""),
     "chapters": cases_doc["chapters"],
@@ -330,6 +342,7 @@ details[open]>:not(summary){animation:settle .3s cubic-bezier(.2,.7,.2,1) both}
       <a href="#/law" data-nav="law">法條</a>
       <a href="#/chapters" data-nav="chapters">章節</a>
       <a href="#/cases" data-nav="cases">實例題</a>
+      <a href="#/examples" data-nav="examples">例題</a>
       <a href="#/method" data-nav="method">寫法</a>
     </nav>
     <div class="chlist" id="chlist"></div>
@@ -391,6 +404,7 @@ function route() {
     case "cases": viewCases(q); break;
     case "case": viewCase(parts[1]); break;
     case "method": viewMethod(); break;
+    case "examples": viewExamples(); break;
     case "search": viewSearch(q.get("q") || ""); break;
     default: viewHome();
   }
@@ -608,6 +622,7 @@ function viewCase(id) {
 
     <div class="conclusion"><p class="k">結論</p><p><span class="hl">${esc(f.conclusion)}</span></p></div>
 
+    ${(D.lin || []).filter(e => (e.mapped_cases || []).includes(c.id)).map(e => `<p class="small">本題依林鈺雄《刑事訴訟法實例解析》例${esc(e.id)}（${esc(e.title)}）。<a href="#/examples">查看例題</a></p>`).join("")}
     <h2>完整擬答</h2>
     ${secs}
 
@@ -640,6 +655,22 @@ function viewCase(id) {
 }
 
 /* ---------- method ---------- */
+function viewExamples() {
+  const src = D.lin_source || {};
+  const list = D.lin || [];
+  $("#main").innerHTML = `<div class="page">
+    <p class="crumb"><a href="#/">目錄</a> ／ 例題</p>
+    <h1>書中例題</h1>
+    <p class="small">${esc(src.book || "")}。${esc(src.note || "")}</p>
+    ${list.map(e => `<section class="lin-ex" id="lin-${esc(e.id)}">
+      <h2>例${esc(e.id)}　${esc(e.title)}</h2>
+      <p class="small">${(e.statutes || []).map(n => `<a href="#/law/${encodeURIComponent(n)}">§${esc(n)}</a>`).join("、")}　${(e.keywords || []).map(esc).join("・")}</p>
+      <ol class="plain">${(e.issues || []).map(x => `<li>${esc(x)}</li>`).join("")}</ol>
+      ${(e.mapped_cases || []).length ? `<p class="small">本站對應實例題：${e.mapped_cases.map(id => `<a href="#/case/${encodeURIComponent(id)}">${esc(id)}</a>`).join("、")}</p>` : ""}
+    </section>`).join("")}
+  </div>`;
+}
+
 function viewMethod() {
   const M = ST.method;
   const steps = M.steps.map(s => `<li><div class="nm">${esc(s.name)}</div><p class="bd">${esc(s.body)}</p></li>`).join("");
