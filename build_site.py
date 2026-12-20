@@ -94,229 +94,223 @@ TEMPLATE = r"""<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>刑事訴訟法考前查詢</title>
-<meta name="description" content="刑事訴訟法考前查詢：條文全文可搜尋，問題反查條號，章節規則與學說對立，寫作步驟，48 題實例題完整擬答與相關條文。">
+<title>刑事訴訟法 考前批注本</title>
+<meta name="description" content="刑事訴訟法考前批注本：條文原文旁附章節規則與筆記，可用條號或關鍵字查詢；48 題實例題的完整擬答與相關條文。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* Plan: a reference index. Warm-neutral off-white paper, near-black ink,
-   one blue accent used only for links, the current item and key rules.
-   Left index column for navigation, one reading column for content.
-   Single theme by choice. Type: Noto Sans TC for everything, IBM Plex Mono
-   only for article numbers. */
+/* Concept: an annotated study copy of the code.
+   Printed text is black serif (the statute as it prints). The student's own
+   notes are blue ballpoint in kai-style hand, placed in a margin beside the
+   article they belong to. Key phrases carry a yellow highlighter stroke that
+   draws itself in. Red is reserved for the exam-point ring. Nothing is a card.
+   Single theme by choice. */
 :root{
-  --bg:#f5f5f2; --panel:#ffffff; --ink:#1c1c1a; --ink2:#44443f; --mute:#66665f;
-  --rule:#d4d4ce; --rule2:#e6e6e0; --acc:#1d4ed8; --accbg:#e8edfb;
-  --ok:#2b6b3f; --warn:#8a5a00;
+  --paper:#fcfcfa;
+  --ink:#1b1b1b;
+  --ink2:#4a4a46;
+  --mute:#6a6a64;
+  --pen:#1f4fa3;
+  --pen-bg:#eef3fb;
+  --hl:#fde98a;
+  --exam:#b3261e;
+  --rule:#d6d6cf;
+  --rule2:#ebebe5;
   color-scheme:light;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;font-size:16px;line-height:1.85}
-a{color:var(--acc);text-decoration:none}
-a:hover{text-decoration:underline}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;font-size:17px;line-height:1.95;font-feature-settings:"palt" 0}
+a{color:var(--pen);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .15s ease,color .15s ease}
+a:hover{border-bottom-color:currentColor}
 button,input,select{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-h1,h2,h3{font-weight:700;line-height:1.35;text-wrap:balance}
-h1{font-size:30px;margin:0 0 12px}
-h2{font-size:18px;margin:44px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
-h3{font-size:16px;margin:24px 0 8px}
-p{margin:0 0 12px}
-.mute{color:var(--mute)}
-.small{font-size:13.5px;color:var(--mute)}
+:focus-visible{outline:2px solid var(--pen);outline-offset:3px}
+.sans{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+.kai{font-family:"Kaiti TC","DFKai-SB","BiauKai","STKaiti","Kaiti SC",serif;color:var(--pen)}
 .mono{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}
-.lede{color:var(--ink2);max-width:62ch;margin:0 0 28px}
+h1,h2,h3{font-weight:700;line-height:1.4;text-wrap:balance;margin:0}
+h1{font-size:34px;letter-spacing:.01em}
+h2{font-size:19px;margin:54px 0 16px;padding-bottom:6px;border-bottom:1px solid var(--ink)}
+h3{font-size:16.5px;margin:26px 0 8px}
+p{margin:0 0 14px}
+.mute{color:var(--mute)}
+.small{font-size:14px;color:var(--mute)}
+.lede{color:var(--ink2);max-width:36em;margin:10px 0 30px;font-size:17px}
 
-/* frame */
-.frame{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
-.index{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;border-right:1px solid var(--rule);padding:22px 0 40px;background:var(--bg)}
-.index .brand{display:block;padding:0 20px 18px;font-weight:700;font-size:17px;color:var(--ink);text-decoration:none}
-.index .brand:hover{text-decoration:none}
-.index .sgl{font-size:12.5px;color:var(--mute);font-weight:400;display:block;margin-top:2px}
-.index .find{margin:0 20px 18px}
-.index input{width:100%;border:1px solid var(--rule);background:var(--panel);padding:8px 10px;font-size:14.5px;border-radius:0}
-.index input:focus{outline:none;border-color:var(--ink)}
-.index .grp{font-size:12.5px;color:var(--mute);padding:14px 20px 4px;font-weight:500}
-.index a.it{display:block;padding:5px 20px 5px 17px;color:var(--ink2);font-size:14.5px;border-left:3px solid transparent;text-decoration:none;line-height:1.5}
-.index a.it:hover{color:var(--ink);background:#ebebe6}
-.index a.it.on{color:var(--ink);font-weight:700;border-left-color:var(--acc);background:var(--panel)}
-.index a.it small{display:block;color:var(--mute);font-size:12px}
-main{min-width:0;padding:44px 56px 120px}
-.page{max-width:760px}
-.page.wide{max-width:900px}
+/* the study copy: index on the left, the text on the right */
+.frame{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
+.toc{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;padding:30px 22px 40px 26px;border-right:1px solid var(--rule)}
+.toc .title{font-size:17px;font-weight:700;display:block;color:var(--ink);border:0}
+.toc .sub{display:block;font-size:13px;color:var(--mute);margin:3px 0 18px;font-family:"Noto Sans TC",sans-serif}
+.toc input{width:100%;border:0;border-bottom:1px solid var(--rule);background:transparent;padding:7px 0;font-size:15px;font-family:"Noto Sans TC",sans-serif;border-radius:0}
+.toc input:focus{outline:none;border-bottom-color:var(--pen)}
+.toc nav a{display:block;padding:5px 0;color:var(--ink2);border:0;font-family:"Noto Sans TC",sans-serif;font-size:15px}
+.toc nav a:hover{color:var(--pen)}
+.toc nav a.on{color:var(--pen);font-weight:500;background:linear-gradient(var(--pen),var(--pen)) no-repeat 0 100%/100% 1px}
+.toc .h{font-size:13px;color:var(--mute);margin:20px 0 4px;font-family:"Noto Sans TC",sans-serif}
+.toc .ch{display:block;padding:4px 0;font-size:14px;color:var(--ink2);border:0;font-family:"Noto Sans TC",sans-serif;line-height:1.5}
+.toc .ch b{font-family:"Kaiti TC","DFKai-SB",serif;color:var(--pen);font-weight:400;margin-right:6px}
+.toc .ch.on{color:var(--pen)}
+main{min-width:0;padding:56px 64px 130px}
+.page{max-width:820px}
+.page.wide{max-width:1000px}
+
+/* highlighter: the stroke draws itself in */
+.hl{background:linear-gradient(transparent 58%,var(--hl) 58%,var(--hl) 92%,transparent 92%) no-repeat 0 0/0 100%;transition:background-size .7s cubic-bezier(.3,.6,.2,1);padding:0 2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hl.on{background-size:100% 100%}
+.exam-ring{display:inline-block;border:1.5px solid var(--exam);border-radius:50% 46% 52% 48%/60% 56% 44% 40%;padding:0 6px;color:var(--exam);font-family:"Noto Sans TC",sans-serif;font-size:13px;line-height:1.6;vertical-align:2px;margin-left:6px}
 
 /* home */
-.next{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;margin:0 0 26px;font-size:15px}
-.next b{font-weight:500}
-.big-input{width:100%;border:1px solid var(--ink);background:var(--panel);padding:13px 15px;font-size:17px;border-radius:0}
-.big-input:focus{outline:2px solid var(--acc);outline-offset:-1px}
-.qtable{width:100%;border-collapse:collapse;margin-top:20px;font-size:15px}
-.qtable td{padding:11px 0;border-bottom:1px solid var(--rule2);vertical-align:top}
-.qtable td.q{width:58%;padding-right:16px}
-.qtable tr:first-child td{border-top:1px solid var(--rule)}
-.qtable .arts{display:flex;flex-wrap:wrap;gap:4px 10px}
-ol.steps{margin:0;padding-left:0;list-style:none;counter-reset:s}
-ol.steps li{counter-increment:s;padding:12px 0 12px 34px;position:relative;border-bottom:1px solid var(--rule2)}
-ol.steps li::before{content:counter(s);position:absolute;left:0;top:12px;font-family:"IBM Plex Mono",monospace;color:var(--mute);font-size:14px}
-ol.steps .nm{font-weight:700}
-ol.steps .bd{margin:2px 0 0;color:var(--ink2);font-size:15px}
-.fact{width:100%;border-collapse:collapse;font-size:15px;margin:0 0 4px}
-.fact th,.fact td{text-align:left;padding:7px 0;border-bottom:1px solid var(--rule2);vertical-align:top;font-weight:400}
-.fact th{width:64px;color:var(--mute)}
+.cover{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:40px;align-items:end;border-bottom:3px double var(--ink);padding-bottom:24px}
+.cover .kai{font-size:18px;margin:0 0 6px;display:block}
+.countdown{font-family:"Noto Sans TC",sans-serif;font-size:14px;color:var(--ink2);border-left:1px solid var(--rule);padding-left:20px}
+.countdown b{display:block;font-size:24px;color:var(--ink);font-weight:500;margin-top:4px;font-variant-numeric:tabular-nums}
+.finder{margin:30px 0 0}
+.finder input{width:100%;border:0;border-bottom:1.5px solid var(--ink);background:transparent;padding:10px 2px;font-size:20px;font-family:"Noto Serif TC",serif;border-radius:0}
+.finder input:focus{outline:none;border-bottom-color:var(--pen)}
+.finder .hint{font-family:"Noto Sans TC",sans-serif;font-size:13.5px;color:var(--mute);margin-top:8px}
+table.idx{width:100%;border-collapse:collapse;margin-top:14px;font-size:16px}
+table.idx td{padding:12px 0;border-bottom:1px dotted var(--rule);vertical-align:baseline}
+table.idx td.q{padding-right:20px;width:60%}
+table.idx td.pg{text-align:right;font-family:"Noto Sans TC",sans-serif;font-size:14px;color:var(--mute);white-space:nowrap}
+.arts{display:flex;flex-wrap:wrap;gap:4px 14px}
+.ref{font-family:"IBM Plex Mono",monospace;font-size:14px;color:var(--pen);border:0;white-space:nowrap}
+.ref.miss{color:var(--mute);text-decoration:line-through}
+.plan{counter-reset:s;list-style:none;padding:0;margin:0}
+.plan li{counter-increment:s;padding:14px 0 14px 46px;position:relative;border-bottom:1px dotted var(--rule)}
+.plan li::before{content:counter(s) "．";position:absolute;left:0;top:13px;font-family:"Kaiti TC","DFKai-SB",serif;font-size:19px;color:var(--pen)}
+.plan .nm{font-weight:700}
+.plan .bd{font-family:"Noto Sans TC",sans-serif;font-size:15px;color:var(--ink2);margin:2px 0 0}
+table.facts{width:100%;border-collapse:collapse;font-family:"Noto Sans TC",sans-serif;font-size:15px}
+table.facts th,table.facts td{text-align:left;padding:8px 0;border-bottom:1px solid var(--rule2);vertical-align:top;font-weight:400}
+table.facts th{width:70px;color:var(--mute)}
 
-/* article chips and links */
-.art{display:inline-block;font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace;font-size:13px;line-height:1.4;padding:1px 7px;border:1px solid var(--rule);color:var(--ink);background:var(--panel);white-space:nowrap}
-a.art:hover{border-color:var(--acc);color:var(--acc);text-decoration:none}
-.art.miss{color:var(--mute);border-style:dashed}
-.tag{font-size:12.5px;color:var(--mute)}
-.tag.ok{color:var(--ok)} .tag.part{color:var(--warn)} .tag.low{color:#9b2c2c}
+/* law: text with a margin of notes */
+.law-row{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:0 34px;padding:18px 0 20px;border-bottom:1px solid var(--rule2);scroll-margin-top:30px}
+.law-row .no{display:block;font-family:"Noto Sans TC",sans-serif;font-size:14px;color:var(--mute);margin-bottom:2px}
+.law-row .no a{color:var(--ink2);border:0}
+.law-row .tx p{margin:0 0 6px;font-size:17px;line-height:1.95}
+.law-row .side{border-left:1px solid var(--pen);padding:2px 0 2px 14px;font-family:"Kaiti TC","DFKai-SB",serif;color:var(--pen);font-size:15px;line-height:1.75}
+.law-row .side p{margin:0 0 8px}
+.law-row .side .tag{font-family:"Noto Sans TC",sans-serif;font-size:12.5px;color:var(--mute);display:block;margin-bottom:2px}
+.law-row .xr{font-family:"Noto Sans TC",sans-serif;font-size:13px;color:var(--mute);margin-top:4px}
+.law-row .xr a{color:var(--ink2)}
+.law-row.hit{animation:pen 2.4s ease-out both}
+@keyframes pen{0%{background:var(--pen-bg)}100%{background:transparent}}
+.chap-band{margin:46px 0 0;font-size:18px;font-weight:700;padding-bottom:6px;border-bottom:1px solid var(--ink);display:flex;align-items:baseline;gap:12px}
+.chap-band .r{font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:400;color:var(--mute)}
 
-/* list rows for cases */
-.rows{border-top:1px solid var(--rule)}
-.row{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:2px 16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--rule2);color:var(--ink);text-decoration:none}
-.row:hover{text-decoration:none}
-.row:hover .rt{color:var(--acc)}
-.row .rid{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--mute)}
-.row .rt{font-weight:700}
-.row .rs{grid-column:2;color:var(--ink2);font-size:14.5px;margin:0}
+/* chapter */
+.rule-row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 26px;padding:16px 0;border-bottom:1px dotted var(--rule)}
+.rule-row p{margin:0}
+.dispute{margin:28px 0 0;padding:0 0 0 18px;border-left:2px solid var(--pen)}
+.dispute .q{font-weight:700;margin:0 0 10px}
+.dispute .v{margin:0 0 8px;font-size:16px}
+.dispute .v b{font-family:"Kaiti TC","DFKai-SB",serif;font-weight:400;color:var(--pen);margin-right:6px}
+.dispute .note{font-family:"Kaiti TC","DFKai-SB",serif;color:var(--pen);font-size:16px;margin-top:10px}
+ul.concepts{padding-left:22px;margin:8px 0}
+ul.concepts li{margin:6px 0}
+.crow{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:2px 16px;align-items:baseline;padding:14px 0;border-bottom:1px dotted var(--rule);color:var(--ink);border-bottom-style:dotted}
+.crow:hover .rt{color:var(--pen)}
+.crow .rid{font-family:"IBM Plex Mono",monospace;font-size:14px;color:var(--mute)}
+.crow .rt{font-weight:700}
+.crow .rs{grid-column:2;font-size:15px;color:var(--ink2);margin:0;font-family:"Noto Sans TC",sans-serif}
+.tag{font-family:"Noto Sans TC",sans-serif;font-size:13px;color:var(--mute);white-space:nowrap}
+.tag.ok{color:#2b6b3f} .tag.part{color:#8a5a00} .tag.low{color:var(--exam)}
 
-/* case page */
-.crumb{font-size:14px;color:var(--mute);margin:0 0 10px}
-.meta{font-size:14px;color:var(--mute);margin:0 0 4px}
-.qtext{border-left:2px solid var(--rule);padding:2px 0 2px 16px;margin:6px 0 0}
-.qtext ol{padding-left:20px;margin:10px 0 0}
-.qtext li{margin:4px 0}
-.concl{border:1px solid var(--ink);padding:14px 18px;margin:18px 0 0}
-.concl .lb{font-size:13px;color:var(--mute);margin:0 0 4px}
-.concl p{margin:0}
-.sec{margin:0 0 6px}
-.sec h3{margin:26px 0 6px;color:var(--ink)}
-.sec p{margin:0 0 10px;color:var(--ink)}
-table.law{width:100%;border-collapse:collapse;font-size:15px}
-table.law td{padding:12px 0;border-bottom:1px solid var(--rule2);vertical-align:top}
-table.law td.no{width:96px;padding-right:14px}
-table.law td.no a{font-family:"IBM Plex Mono",monospace;font-size:14px}
-table.law p{margin:0;font-size:15px;line-height:1.85}
-ul.plain,ol.plain{padding-left:22px;margin:8px 0}
-ul.plain li,ol.plain li{margin:6px 0}
-ol.skel{padding-left:26px;margin:8px 0}
+/* case: the answer as worked notes */
+.crumb{font-family:"Noto Sans TC",sans-serif;font-size:14px;color:var(--mute);margin:0 0 12px}
+.case-meta{font-family:"Noto Sans TC",sans-serif;font-size:14px;color:var(--mute);margin:0 0 6px}
+.question{border:1px solid var(--rule);padding:18px 22px;background:#fff}
+.question ol{margin:12px 0 0;padding-left:24px}
+.question li{margin:6px 0}
+.conclusion{margin:24px 0 0;padding:4px 0 4px 18px;border-left:3px solid var(--pen)}
+.conclusion .k{font-family:"Kaiti TC","DFKai-SB",serif;color:var(--pen);font-size:17px;margin:0 0 4px}
+.conclusion p{margin:0;font-size:18px;line-height:1.9}
+.sec{display:grid;grid-template-columns:110px minmax(0,1fr);gap:0 24px;padding:18px 0;border-bottom:1px dotted var(--rule)}
+.sec .h{font-family:"Kaiti TC","DFKai-SB",serif;color:var(--pen);font-size:17px;line-height:1.5;padding-top:2px}
+.sec p{margin:0 0 10px}
+.sec p:last-child{margin-bottom:0}
+table.law{width:100%;border-collapse:collapse}
+table.law td{padding:12px 0;border-bottom:1px dotted var(--rule);vertical-align:top}
+table.law td.no{width:100px;padding-right:14px}
+table.law td.no a{font-family:"Noto Sans TC",sans-serif;font-size:14px;color:var(--ink2);border:0}
+table.law p{margin:0;font-size:16px;line-height:1.9}
+ol.skel{padding-left:28px;margin:8px 0}
 ol.skel li{margin:6px 0}
-.guide{white-space:pre-line;font-size:15px;color:var(--ink);border-left:2px solid var(--rule);padding:2px 0 2px 16px}
-.pager{display:flex;justify-content:space-between;gap:16px;margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);font-size:15px}
+ul.plain{padding-left:22px;margin:8px 0}
+ul.plain li{margin:6px 0}
+.guide{font-size:16px;white-space:pre-line;padding:4px 0 4px 18px;border-left:1px solid var(--rule)}
+.pager{display:flex;justify-content:space-between;gap:16px;margin-top:50px;padding-top:14px;border-top:1px solid var(--ink);font-family:"Noto Sans TC",sans-serif;font-size:15px}
 .pager a{max-width:48%}
-details{margin-top:24px;border-top:1px solid var(--rule);padding-top:12px}
-details>summary{cursor:pointer;font-weight:500;color:var(--ink2);padding:4px 0}
-details[open]>summary{margin-bottom:10px}
+details{margin-top:28px;border-top:1px dotted var(--rule);padding-top:12px}
+details>summary{cursor:pointer;color:var(--ink2);font-family:"Noto Sans TC",sans-serif;font-size:15px;padding:4px 0;list-style:none}
+details>summary::before{content:"＋ ";color:var(--pen)}
+details[open]>summary::before{content:"－ "}
 
-/* chapter page */
-table.disp{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0 0}
-table.disp th,table.disp td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-bottom:1px solid var(--rule2)}
-table.disp th{font-weight:500;color:var(--mute);font-size:13.5px;border-bottom:1px solid var(--rule)}
-table.disp td{color:var(--ink)}
-.issue{font-weight:700;margin:26px 0 0}
-.note{font-size:14.5px;color:var(--ink2);margin:6px 0 0}
-.concepts{padding-left:20px;margin:8px 0}
-.concepts li{margin:6px 0}
-.ch-rule{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 20px;padding:14px 0;border-bottom:1px solid var(--rule2)}
-.ch-rule p{margin:0;font-size:15.5px}
-.toc-part{font-size:13px;color:var(--mute);margin:26px 0 0}
-
-/* law page */
-.law-jump{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 20px}
-.law-jump input{flex:1;min-width:220px;border:1px solid var(--rule);background:var(--panel);padding:9px 11px;font-size:15px;border-radius:0}
-.law-jump input:focus{outline:2px solid var(--acc);outline-offset:-1px}
-.lchap{font-size:15px;font-weight:700;margin:34px 0 0;padding:0 0 6px;border-bottom:1px solid var(--ink)}
-.lchap .r{font-weight:400;color:var(--mute);font-size:13px;margin-left:10px;font-family:"IBM Plex Mono",monospace}
-.la{display:grid;grid-template-columns:84px minmax(0,1fr);gap:0 16px;padding:14px 0;border-bottom:1px solid var(--rule2);scroll-margin-top:24px}
-.la .n{font-family:"IBM Plex Mono",monospace;font-size:14px;padding-top:2px}
-.la .t p{margin:0 0 4px;line-height:1.9;font-size:15.5px}
-.la .xr{font-size:13px;color:var(--mute);margin-top:6px}
-.la .xr a{color:var(--ink2)}
-.la.hit{background:var(--accbg);margin:0 -14px;padding:14px;border-bottom-color:transparent}
-
-/* method page */
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
-pre.tpl{background:var(--panel);border:1px solid var(--rule);padding:16px 18px;font-family:"Noto Sans TC",sans-serif;font-size:14.5px;line-height:1.9;white-space:pre-wrap;margin:0}
+/* method */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px}
+pre.tpl{background:#fff;border:1px solid var(--rule);padding:18px 20px;font-family:"Kaiti TC","DFKai-SB",serif;font-size:16px;line-height:2;white-space:pre-wrap;margin:0;color:var(--pen)}
 ul.check{list-style:none;padding:0;margin:8px 0}
-ul.check li{padding:8px 0 8px 26px;position:relative;border-bottom:1px solid var(--rule2);font-size:15px}
-ul.check li::before{content:"";position:absolute;left:0;top:14px;width:11px;height:11px;border:1px solid var(--ink)}
-.empty{color:var(--mute);padding:18px 0}
-.sh{font-size:13.5px;color:var(--mute);margin:28px 0 4px;font-weight:500}
+ul.check li{padding:10px 0 10px 30px;position:relative;border-bottom:1px dotted var(--rule);font-size:16px}
+ul.check li::before{content:"";position:absolute;left:2px;top:17px;width:12px;height:12px;border:1.5px solid var(--ink);border-radius:2px}
+.copy{font-family:"Noto Sans TC",sans-serif;font-size:14px;border:1px solid var(--ink);background:transparent;padding:6px 14px;cursor:pointer;margin-top:12px}
+.copy:hover{background:var(--ink);color:#fff}
+.empty{color:var(--mute);padding:18px 0;font-family:"Noto Sans TC",sans-serif}
+.sh{font-family:"Noto Sans TC",sans-serif;font-size:14px;color:var(--mute);margin:28px 0 4px}
 
-/* motion: each motion answers a question. Page rise: "a new page arrived".
-   Staggered rows: "these are the items in this list". Flash on jump: "this is
-   where you landed". Everything under 320ms, and off under reduced motion. */
-@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-@keyframes flash{0%{background:var(--accbg)}100%{background:transparent}}
-main .page{animation:rise .32s cubic-bezier(.2,.7,.2,1) both}
-.index a.it{transition:background-color .18s ease,border-color .18s ease,color .18s ease}
-a{transition:color .15s ease}
-button{transition:background-color .15s ease,transform .1s ease}
-button:active{transform:scale(.98)}
-.big-input,.index input,.law-jump input{transition:border-color .18s ease,box-shadow .18s ease}
-.big-input:focus{box-shadow:0 0 0 3px var(--accbg)}
-.qtable tbody tr,.rows>.row,.la{animation:rise .28s cubic-bezier(.2,.7,.2,1) both}
-.qtable tbody tr:nth-child(1){animation-delay:0ms}
-.qtable tbody tr:nth-child(2){animation-delay:16ms}
-.qtable tbody tr:nth-child(3){animation-delay:32ms}
-.qtable tbody tr:nth-child(4){animation-delay:48ms}
-.qtable tbody tr:nth-child(5){animation-delay:64ms}
-.qtable tbody tr:nth-child(6){animation-delay:80ms}
-.qtable tbody tr:nth-child(7){animation-delay:96ms}
-.qtable tbody tr:nth-child(8){animation-delay:112ms}
-.qtable tbody tr:nth-child(9){animation-delay:128ms}
-.qtable tbody tr:nth-child(10){animation-delay:144ms}
-.rows>.row:nth-child(1){animation-delay:0ms}
-.rows>.row:nth-child(2){animation-delay:16ms}
-.rows>.row:nth-child(3){animation-delay:32ms}
-.rows>.row:nth-child(4){animation-delay:48ms}
-.rows>.row:nth-child(5){animation-delay:64ms}
-.rows>.row:nth-child(6){animation-delay:80ms}
-.rows>.row:nth-child(7){animation-delay:96ms}
-.rows>.row:nth-child(8){animation-delay:112ms}
-.rows>.row:nth-child(9){animation-delay:128ms}
-.rows>.row:nth-child(10){animation-delay:144ms}
-details[open]>:not(summary){animation:rise .25s cubic-bezier(.2,.7,.2,1) both}
-.la.hit{animation:flash 2.2s ease-out both;margin:0 -14px;padding:14px;border-bottom-color:transparent}
-.qtable tbody tr:hover td{color:var(--acc)}
-.qtable tbody tr td{transition:color .15s ease}
+/* motion: a page settles in; rows enter in order; the ink arrives */
+@keyframes settle{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+main .page{animation:settle .42s cubic-bezier(.2,.7,.2,1) both}
+.crow,table.idx tr,.law-row{animation:settle .36s cubic-bezier(.2,.7,.2,1) both}
+.crow:nth-child(1),table.idx tr:nth-child(1),.law-row:nth-child(1){animation-delay:0ms}
+.crow:nth-child(2),table.idx tr:nth-child(2){animation-delay:30ms}
+.crow:nth-child(3),table.idx tr:nth-child(3){animation-delay:60ms}
+.crow:nth-child(4),table.idx tr:nth-child(4){animation-delay:90ms}
+.crow:nth-child(5),table.idx tr:nth-child(5){animation-delay:120ms}
+.crow:nth-child(6),table.idx tr:nth-child(6){animation-delay:150ms}
+.crow:nth-child(7),table.idx tr:nth-child(7){animation-delay:180ms}
+.crow:nth-child(8),table.idx tr:nth-child(8){animation-delay:210ms}
+.crow:nth-child(9),table.idx tr:nth-child(9){animation-delay:240ms}
+.crow:nth-child(10),table.idx tr:nth-child(10){animation-delay:270ms}
+details[open]>:not(summary){animation:settle .3s cubic-bezier(.2,.7,.2,1) both}
+.toc nav a,.toc .ch,a{transition:color .15s ease,border-color .15s ease,background-color .15s ease}
+.copy{transition:background-color .15s ease,color .15s ease}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
+  .hl{background-size:100% 100%!important}
 }
 
 /* responsive */
-@media (max-width:980px){
+@media (max-width:1040px){
   .frame{grid-template-columns:1fr}
-  .index{position:static;height:auto;border-right:0;border-bottom:1px solid var(--rule);padding:14px 0 12px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 4px}
-  .index .brand{padding:0 12px 0 16px;width:auto}
-  .index .sgl{display:none}
-  .index .find{display:none}
-  .index .grp{display:none}
-  .index a.it{padding:6px 10px;border-left:0;border-bottom:2px solid transparent;font-size:14px}
-  .index a.it.on{border-bottom-color:var(--acc);background:transparent}
-  .index a.it small{display:none}
-  main{padding:28px 18px 90px}
-  .two{grid-template-columns:1fr;gap:24px}
+  .toc{position:static;height:auto;border-right:0;border-bottom:1px solid var(--rule);padding:16px 18px 12px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}
+  .toc .sub,.toc .h,.toc input{display:none}
+  .toc nav{display:flex;gap:14px;flex-wrap:wrap}
+  .toc nav a{padding:4px 0;border-bottom:1px solid transparent}
+  .toc nav a.on{background:none;border-bottom-color:var(--pen)}
+  .toc .chlist{display:none}
+  main{padding:30px 22px 90px}
+  .law-row{grid-template-columns:1fr;gap:12px}
+  .two{grid-template-columns:1fr;gap:30px}
 }
-@media (max-width:620px){
-  h1{font-size:25px}
-  .row{grid-template-columns:1fr;gap:2px}
-  .row .rs{grid-column:1}
-  .qtable td.q{width:auto;display:block;border:0;padding-bottom:0}
-  .qtable tr{display:block;border-bottom:1px solid var(--rule2);padding:8px 0}
-  .qtable td{display:block;border:0;padding:4px 0}
-  .la{grid-template-columns:1fr;gap:2px}
-  .la.hit{margin:0 -8px;padding:14px 8px}
-  table.law td.no{display:block;width:auto;padding:12px 0 0}
-  table.law td:not(.no){display:block;padding-top:4px}
-  table.law tr{display:block;border-bottom:1px solid var(--rule2)}
-  table.law td{border:0;padding-bottom:10px}
-  .ch-rule{grid-template-columns:1fr}
-  table.disp,table.disp tbody,table.disp tr,table.disp td{display:block}
-  table.disp thead{display:none}
-  table.disp td{padding:4px 0}
-  table.disp tr{border-bottom:1px solid var(--rule2);padding:8px 0}
+@media (max-width:640px){
+  body{font-size:16px}
+  h1{font-size:27px}
+  .cover{grid-template-columns:1fr;gap:18px}
+  .countdown{border-left:0;padding-left:0}
+  .crow{grid-template-columns:1fr;gap:2px}
+  .crow .rs{grid-column:1}
+  .sec{grid-template-columns:1fr;gap:4px}
+  .rule-row{grid-template-columns:1fr}
+  table.law td.no{display:block;width:auto;padding-bottom:0}
+  table.law td:not(.no){display:block;padding-top:2px}
+  table.law tr{display:block;border-bottom:1px dotted var(--rule)}
+  table.law td{border:0;padding-bottom:8px}
+  table.idx td.q{display:block;width:auto;padding-bottom:0;border:0}
+  table.idx tr{display:block;padding:8px 0;border-bottom:1px dotted var(--rule)}
+  table.idx td.pg{display:none}
   .pager{flex-direction:column}
   .pager a{max-width:none}
 }
@@ -324,18 +318,21 @@ details[open]>:not(summary){animation:rise .25s cubic-bezier(.2,.7,.2,1) both}
 </head>
 <body>
 <div class="frame">
-  <aside class="index" aria-label="站內導覽">
-    <a class="brand" href="#/">刑事訴訟法<span class="sgl">考前查詢</span></a>
-    <div class="find"><input id="gsearch" type="search" aria-label="搜尋全站" placeholder="搜尋條號或關鍵字"
-      onkeydown="if(event.key==='Enter'){location.hash='#/search?q='+encodeURIComponent(this.value.trim());this.blur();}"></div>
+  <aside class="toc" aria-label="站內導覽">
+    <div>
+      <span class="title">刑事訴訟法</span>
+      <span class="sub">考前批注本</span>
+    </div>
+    <input id="gsearch" type="search" aria-label="搜尋條號或關鍵字" placeholder="條號或關鍵字"
+      onkeydown="if(event.key==='Enter'){location.hash='#/search?q='+encodeURIComponent(this.value.trim());this.blur();}">
     <nav id="nav">
-      <a class="it" href="#/" data-nav="home">首頁</a>
-      <a class="it" href="#/law" data-nav="law">法條</a>
-      <a class="it" href="#/chapters" data-nav="chapters">章節規則</a>
-      <a class="it" href="#/cases" data-nav="cases">實例題</a>
-      <a class="it" href="#/method" data-nav="method">寫作步驟</a>
+      <a href="#/" data-nav="home">目錄</a>
+      <a href="#/law" data-nav="law">法條</a>
+      <a href="#/chapters" data-nav="chapters">章節</a>
+      <a href="#/cases" data-nav="cases">實例題</a>
+      <a href="#/method" data-nav="method">寫法</a>
     </nav>
-    <div id="ix"></div>
+    <div class="chlist" id="chlist"></div>
   </aside>
   <main><div class="page" id="main"></div></main>
 </div>
@@ -349,27 +346,32 @@ const CASE = Object.fromEntries(D.cases.map(c => [c.id, c]));
 const CH = Object.fromEntries(D.chapters.map(c => [c.id, c]));
 const ST = D.study;
 const EXAM = new Date("2026-12-21T13:20:00+08:00");
+const QUICK_ARTS = new Set(ST.topics.flatMap(t => t.arts));
 
-const chip = n => ART[n]
-  ? `<a class="art" href="#/law/${encodeURIComponent(n)}">§${esc(n)}</a>`
-  : `<span class="art miss">§${esc(n)}</span>`;
-const chips = arr => `<div class="arts">${(arr || []).map(chip).join("")}</div>`;
+/* notes attached to an article: the study rules that cite it */
+const NOTES = {};
+for (const [cid, ch] of Object.entries(ST.chapters)) for (const r of ch.rules || []) for (const n of r.arts) (NOTES[n] = NOTES[n] || []).push({cid, rule: r.rule});
+
+const ref = n => ART[n]
+  ? `<a class="ref" href="#/law/${encodeURIComponent(n)}">§${esc(n)}</a>`
+  : `<span class="ref miss">§${esc(n)}</span>`;
+const refs = arr => `<span class="arts">${(arr || []).map(ref).join("")}</span>`;
 const conf = c => c === "書中段落可對應" ? ["ok", "書中段落可對應"]
   : c === "部分對應" ? ["part", "部分對應"] : ["low", "待對照"];
-const paras = t => String(t || "").split("\n").filter(Boolean).map(x => `<p>${esc(x)}</p>`).join("");
 const CASES_IN = id => D.cases.filter(c => c.chapter_id === id);
-const short = s => String(s || "").replace(/^第[一二三四五六七八九十之\s]*章\s*/, "");
+const paras = t => String(t || "").split("\n").filter(Boolean).map(x => `<p>${esc(x)}</p>`).join("");
 
-/* ---------- index column ---------- */
+/* highlighter strokes: marked up with .hl, drawn after the page settles */
+function drawInk() {
+  requestAnimationFrame(() => setTimeout(() => {
+    document.querySelectorAll(".hl:not(.on)").forEach((el, i) => setTimeout(() => el.classList.add("on"), 120 + i * 140));
+  }, 180));
+}
+
+/* ---------- index ---------- */
 function renderIndex(active) {
-  const chapters = ["上冊", "下冊"].map(part => {
-    const items = D.chapters.filter(c => c.part === part).map(c =>
-      `<a class="it${active === "chapter/" + c.id ? " on" : ""}" href="#/chapter/${encodeURIComponent(c.id)}">${esc(c.id)}　${esc(c.title)}</a>`).join("");
-    return `<div class="grp">${part}</div>${items}`;
-  }).join("");
-  const cs = D.cases.map(c => `<a class="it${active === "case/" + c.id ? " on" : ""}" href="#/case/${encodeURIComponent(c.id)}">${esc(c.id)}　${esc(c.title)}</a>`).join("");
-  $("#ix").innerHTML = `<div class="grp">章節</div>${chapters}<div class="grp">實例題（${D.cases.length}）</div>
-    <details style="border:0;margin:0;padding:0"><summary style="padding:5px 20px;font-size:14.5px;color:var(--ink2);cursor:pointer">展開 48 題</summary>${cs}</details>`;
+  const chs = D.chapters.map(c => `<a class="ch${active === "chapter/" + c.id ? " on" : ""}" href="#/chapter/${encodeURIComponent(c.id)}"><b>${esc(c.id)}</b>${esc(c.title)}</a>`).join("");
+  $("#chlist").innerHTML = `<div class="h">章節</div>${chs}`;
 }
 
 /* ---------- routing ---------- */
@@ -381,7 +383,7 @@ function route() {
   const q = new URLSearchParams(qs || "");
   const head = parts[0] || "";
   setNav(head === "case" ? "cases" : head === "chapter" ? "chapters" : head || "home");
-  renderIndex(head === "case" ? "case/" + parts[1] : head === "chapter" ? "chapter/" + parts[1] : "");
+  renderIndex(head === "case" ? "" : head === "chapter" ? "chapter/" + parts[1] : "");
   switch (head) {
     case "law": viewLaw(parts[1] || "", q); break;
     case "chapters": viewChapters(); break;
@@ -393,6 +395,7 @@ function route() {
     default: viewHome();
   }
   if (!(head === "law" && parts[1])) window.scrollTo(0, 0);
+  drawInk();
 }
 window.addEventListener("hashchange", route);
 document.addEventListener("keydown", e => {
@@ -401,31 +404,42 @@ document.addEventListener("keydown", e => {
   }
 });
 
-/* ---------- home ---------- */
+/* ---------- home: the contents page ---------- */
 function viewHome() {
-  const rows = ST.topics.map(t => `<tr data-q="${esc(t.q)}"><td class="q">${esc(t.q)}</td><td>${chips(t.arts)}</td></tr>`).join("");
+  const rows = ST.topics.map((t, i) => `<tr data-q="${esc(t.q)}"><td class="q">${esc(t.q)}</td><td>${refs(t.arts)}</td></tr>`).join("");
   $("#main").innerHTML = `
-    <h1>刑事訴訟法</h1>
-    <p class="lede">條文全文可以搜尋，每一題都標了要翻的條號，每一章都整理了規則與學說的分歧。</p>
-    <div class="next"><span>距離考試</span><b id="cd">—</b><span class="small">2026-12-21 13:20，時段依課綱推定</span></div>
-    <input class="big-input" id="tq" type="search" placeholder="輸入問題，例如：自白、搜索、告訴" oninput="filterTopics(this.value)" aria-label="篩選問題">
-    <table class="qtable" id="topics"><tbody>${rows}</tbody></table>
+    <div class="page">
+    <div class="cover">
+      <div>
+        <span class="kai">國立清華大學科技法律研究所　彭威翔</span>
+        <h1>刑事訴訟法考前批注本</h1>
+        <p class="lede">條文原文，旁邊附上章節規則與筆記。考場只附法條，所以這裡的重點是：翻得到、看得懂、寫得出來。</p>
+      </div>
+      <div class="countdown">距離考試<b id="cd">—</b><span style="display:block;margin-top:8px">2026 年 12 月 21 日 13:20<br>時段依課綱推定</span></div>
+    </div>
 
-    <h2>考試時怎麼用</h2>
-    <ol class="steps">
-      <li><div class="nm"><a href="#/method">先讀寫作步驟</a></div><p class="bd">七個步驟，每一題都照同一個順序寫。</p></li>
-      <li><div class="nm">用問題找條號</div><p class="bd">上面的表列出每個問題要翻的條號。蓋住右邊，自己能說出幾題？</p></li>
-      <li><div class="nm"><a href="#/cases">讀完整擬答</a></div><p class="bd">每題有結論、爭點、要件、涵攝與反面見解，並附相關條文原文。</p></li>
+    <div class="finder">
+      <input id="tq" type="search" placeholder="寫下一個問題，例如：自白、搜索、告訴" oninput="filterTopics(this.value)" aria-label="篩選問題">
+      <div class="hint">輸入後會列出要翻的條號。點條號即可閱讀條文。</div>
+    </div>
+    <table class="idx" id="topics"><tbody>${rows}</tbody></table>
+
+    <h2>寫法的順序</h2>
+    <ol class="plan">
+      <li><div class="nm"><a href="#/method">先讀寫法</a></div><p class="bd">七個步驟。每一題都照同一個順序寫。</p></li>
+      <li><div class="nm">用問題找條號</div><p class="bd">蓋住條號，自己能說出幾題要翻哪一條？</p></li>
+      <li><div class="nm"><a href="#/cases">讀完整擬答</a></div><p class="bd">結論、爭點、要件、涵攝、反面見解，附相關條文原文。</p></li>
     </ol>
 
-    <h2>考前的時間表</h2>
-    <table class="fact">
-      <tr><th>日期</th><td>2026-12-21（週一）</td></tr>
+    <h2>考試資訊</h2>
+    <table class="facts">
+      <tr><th>日期</th><td>2026 年 12 月 21 日（週一）</td></tr>
       <tr><th>時間</th><td>13:20–15:10（依課綱推定，公告未載明時段）</td></tr>
       <tr><th>地點</th><td>台積館 121（依課綱推定）</td></tr>
-      <tr><th>形式</th><td>申論題，以實例題為主。考場提供刑事訴訟法條文，不得攜帶書籍。</td></tr>
+      <tr><th>形式</th><td>申論題，以實例題為主。考場提供條文，不得攜帶書籍。</td></tr>
       <tr><th>範圍</th><td>上冊第 1–7 章；下冊第 14–17 章、第 19 章</td></tr>
-    </table>`;
+    </table>
+    </div>`;
   tickCountdown();
 }
 function filterTopics(v) {
@@ -443,14 +457,20 @@ function tickCountdown() {
   el.textContent = `${d} 天 ${h} 小時 ${m} 分`;
 }
 
-/* ---------- law ---------- */
+/* ---------- law: text with notes in the margin ---------- */
 function lawRow(a) {
-  const refs = (D.article_cases[a.no] || []).map(id => {
-    const c = CASE[id]; return c ? `<a href="#/case/${encodeURIComponent(id)}">${esc(id)} ${esc(c.title)}</a>` : "";
-  }).filter(Boolean).join("、");
-  return `<div class="la" id="a-${esc(a.no)}">
-    <div class="n">第${esc(a.no)}條</div>
-    <div class="t">${paras(a.text)}${refs ? `<div class="xr">本站案例引用：${refs}</div>` : ""}</div>
+  const notes = NOTES[a.no] || [];
+  const cases = (D.article_cases[a.no] || []).map(id => {
+    const c = CASE[id]; return c ? `<a href="#/case/${encodeURIComponent(id)}">${esc(id)}　${esc(c.title)}</a>` : "";
+  }).filter(Boolean).join("　");
+  const side = (notes.length || cases) ? `<div class="side">
+      ${notes.map(n => `<p>${esc(n.rule)}</p>`).join("")}
+      ${cases ? `<div class="xr" style="font-family:'Noto Sans TC',sans-serif;font-size:13px;color:var(--mute);margin-top:6px">案例：${cases}</div>` : ""}
+      ${QUICK_ARTS.has(a.no) ? `<span class="exam-ring">速查</span>` : ""}
+    </div>` : "";
+  return `<div class="law-row" id="a-${esc(a.no)}">
+    <div class="tx"><span class="no"><a href="#/law/${encodeURIComponent(a.no)}">第 ${esc(a.no)} 條</a></span>${paras(a.text)}</div>
+    ${side}
   </div>`;
 }
 function viewLaw(target, q) {
@@ -464,21 +484,19 @@ function viewLaw(target, q) {
     if (a.chapter !== cur) {
       cur = a.chapter;
       const range = D.articles.filter(x => x.chapter === cur);
-      body += `<div class="lchap">${esc(cur)}<span class="r">§${esc(range[0].no)}–${esc(range[range.length - 1].no)}</span></div>`;
+      body += `<div class="chap-band">${esc(cur)}<span class="r">§${esc(range[0].no)}–${esc(range[range.length - 1].no)}</span></div>`;
     }
     body += lawRow(a);
   }
-  $("#main").innerHTML = `
-    <div class="page wide" style="max-width:900px">
+  $("#main").innerHTML = `<div class="page wide">
     <h1>法條</h1>
-    <p class="lede">輸入條號（如 156）直接跳到該條，輸入文字搜尋全文。每條下方列出本站哪些案例引用了它。</p>
-    <div class="law-jump">
-      <input id="lq" type="search" value="${esc(k)}" aria-label="條號或關鍵字" placeholder="條號（156）或關鍵字（自白）"
-        onkeydown="if(event.key==='Enter'){location.hash='#/law?q='+encodeURIComponent(this.value.trim());}">
-      <span class="small">共 ${D.articles.length} 條</span>
-    </div>
+    <p class="lede">條文是印刷原文。藍字是章節的規則與筆記，放在它所屬的條文旁邊。輸入條號跳到該條，輸入文字搜尋全文。</p>
+    <input id="lq" type="search" value="${esc(k)}" aria-label="條號或關鍵字" placeholder="條號（156）或關鍵字（自白）"
+      style="width:100%;border:0;border-bottom:1px solid var(--ink);background:transparent;padding:8px 2px;font-size:17px;font-family:'Noto Serif TC',serif;border-radius:0;margin-bottom:6px"
+      onkeydown="if(event.key==='Enter'){location.hash='#/law?q='+encodeURIComponent(this.value.trim());}">
+    <p class="small" style="font-family:'Noto Sans TC',sans-serif">共 ${D.articles.length} 條，本頁顯示 ${list.length} 條</p>
     ${body || '<p class="empty">找不到符合的條文。</p>'}
-    </div>`;
+  </div>`;
   if (target) {
     const el = document.getElementById("a-" + target);
     if (el) { el.classList.add("hit"); setTimeout(() => el.scrollIntoView({block: "start"}), 0); }
@@ -487,17 +505,15 @@ function viewLaw(target, q) {
 
 /* ---------- chapters ---------- */
 function viewChapters() {
-  const part = p => `<p class="toc-part">${p}</p>` + D.chapters.filter(c => c.part === p).map(c => {
+  const part = p => `<h2>${p}</h2>` + D.chapters.filter(c => c.part === p).map(c => {
     const s = ST.chapters[c.id] || {};
-    return `<div class="row" style="grid-template-columns:84px minmax(0,1fr) auto">
-      <a class="rid" href="#/chapter/${encodeURIComponent(c.id)}" style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--mute)">${esc(c.id)}</a>
-      <a class="rt" href="#/chapter/${encodeURIComponent(c.id)}" style="color:var(--ink)">${esc(c.title)}</a>
-      <span class="tag">${CASES_IN(c.id).length} 題</span>
-      <p class="rs" style="grid-column:2">${esc(s.summary || "")}</p></div>`;
+    return `<a class="crow" href="#/chapter/${encodeURIComponent(c.id)}" style="grid-template-columns:84px minmax(0,1fr) auto">
+      <span class="rid">${esc(c.id)}</span><span class="rt">${esc(c.title)}</span><span class="tag">${CASES_IN(c.id).length} 題</span>
+      <p class="rs">${esc(s.summary || "")}</p></a>`;
   }).join("");
   $("#main").innerHTML = `<div class="page">
-    <h1>章節規則</h1>
-    <p class="lede">每章列出核心規則、基本概念，以及有爭議的問題。有爭議的地方兩種見解都要寫，再說明本文採哪一說。</p>
+    <h1>章節</h1>
+    <p class="lede">每章有核心規則、基本概念與有爭議的問題。有爭議的地方兩種見解都要寫，再說明本文採哪一說。</p>
     ${part("上冊")}${part("下冊")}</div>`;
 }
 
@@ -505,22 +521,21 @@ function viewChapter(id) {
   const c = CH[id];
   if (!c) return ($("#main").innerHTML = `<div class="page"><p class="empty">找不到此章。</p></div>`);
   const s = ST.chapters[id] || {summary: "", rules: [], concepts: [], disputes: []};
-  const rules = (s.rules || []).map(r => `<div class="ch-rule"><div>${r.arts.map(chip).join(" ")}</div><p>${esc(r.rule)}</p></div>`).join("");
+  const rules = (s.rules || []).map(r => `<div class="rule-row"><div>${refs(r.arts)}</div><p>${esc(r.rule)}</p></div>`).join("");
   const concepts = (s.concepts || []).length ? `<ul class="concepts">${s.concepts.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : "";
-  const disputes = (s.disputes || []).map(d => `<p class="issue">${esc(d.issue)}</p>
-      <table class="disp"><thead><tr><th>見解</th><th>內容</th></tr></thead><tbody>
-      ${d.views.map((v, i) => `<tr><td style="width:84px;color:var(--mute)">見解${"一二三四五六".charAt(i)}</td><td>${esc(v)}</td></tr>`).join("")}
-      </tbody></table>
-      <p class="note">寫作提醒：${esc(d.note)}</p>`).join("");
+  const disputes = (s.disputes || []).map(d => `<div class="dispute">
+      <p class="q">${esc(d.issue)}</p>
+      ${d.views.map((v, i) => `<p class="v"><b>${"一二三四五六".charAt(i)}、</b>${esc(v)}</p>`).join("")}
+      <p class="note">寫法提醒：${esc(d.note)}</p></div>`).join("");
   const cs = CASES_IN(id).map(x => {
     const [cls, txt] = conf(x.confidence);
-    return `<a class="row" href="#/case/${encodeURIComponent(x.id)}">
-      <div class="rid">${esc(x.id)}</div><div class="rt">${esc(x.title)}</div><span class="tag ${cls}">${txt}</span>
+    return `<a class="crow" href="#/case/${encodeURIComponent(x.id)}">
+      <span class="rid">${esc(x.id)}</span><span class="rt">${esc(x.title)}</span><span class="tag ${cls}">${txt}</span>
       <p class="rs">${esc((x.issues || []).join("、"))}</p></a>`;
   }).join("");
   const orig = (c.concepts || []).map(k => `<h3>${esc(k.heading)}　<span class="small">pdf ${esc(k.pdf_page)}</span></h3><p class="mute">${esc(k.summary)}</p>`).join("");
   $("#main").innerHTML = `<div class="page">
-    <p class="crumb"><a href="#/chapters">章節規則</a> ／ ${esc(c.part)}</p>
+    <p class="crumb"><a href="#/chapters">章節</a> ／ ${esc(c.part)}</p>
     <h1>${esc(c.id)}　${esc(c.title)}</h1>
     <p class="lede">${esc(s.summary)}</p>
 
@@ -529,7 +544,7 @@ function viewChapter(id) {
     ${concepts ? `<h2>基本概念</h2>${concepts}` : ""}
     ${disputes ? `<h2>學說與實務的分歧</h2>${disputes}` : ""}
     <h2>本章實例題（${CASES_IN(id).length}）</h2>
-    <div class="rows">${cs || '<p class="empty">本章無實例題。</p>'}</div>
+    ${cs || '<p class="empty">本章無實例題。</p>'}
     <details><summary>原書概念摘要</summary>${orig}</details>
   </div>`;
 }
@@ -544,21 +559,22 @@ function viewCases(q) {
   const opts = D.chapters.map(c => `<option value="${esc(c.id)}">${esc(c.id)}　${esc(c.title)}</option>`).join("");
   const items = list.map(c => {
     const [cls, txt] = conf(c.confidence);
-    return `<a class="row" href="#/case/${encodeURIComponent(c.id)}">
-      <div class="rid">${esc(c.id)}</div><div class="rt">${esc(c.title)}</div><span class="tag ${cls}">${txt}</span>
+    return `<a class="crow" href="#/case/${encodeURIComponent(c.id)}">
+      <span class="rid">${esc(c.id)}</span><span class="rt">${esc(c.title)}</span><span class="tag ${cls}">${txt}</span>
       <p class="rs">${esc((c.issues || []).slice(0, 4).join("、"))}</p></a>`;
   }).join("");
   $("#main").innerHTML = `<div class="page">
     <h1>實例題</h1>
     <p class="lede">每題有題目、結論、完整擬答、相關條文原文，以及答題骨架與得分要點。</p>
-    <div class="law-jump">
-      <select id="chsel" aria-label="章節" style="border:1px solid var(--rule);background:var(--panel);padding:8px 10px;font-size:14.5px;border-radius:0;min-width:200px">
+    <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:10px;font-family:'Noto Sans TC',sans-serif">
+      <select id="chsel" aria-label="章節" style="border:0;border-bottom:1px solid var(--ink);background:transparent;padding:7px 4px;font-size:15px;min-width:220px">
         <option value="all">全部章節</option>${opts}</select>
-      <input id="cq" type="search" value="${esc(k)}" aria-label="搜尋實例題" placeholder="搜尋題目或爭點">
-      <button class="tag" style="border:1px solid var(--ink);background:var(--ink);color:#fff;padding:8px 14px;cursor:pointer" onclick="applyCaseFilter()">篩選</button>
+      <input id="cq" type="search" value="${esc(k)}" aria-label="搜尋實例題" placeholder="搜尋題目或爭點"
+        style="flex:1;min-width:200px;border:0;border-bottom:1px solid var(--ink);background:transparent;padding:7px 4px;font-size:15px">
+      <button class="copy" style="margin:0" onclick="applyCaseFilter()">篩選</button>
     </div>
-    <p class="small">${list.length} 題</p>
-    <div class="rows">${items || '<p class="empty">沒有符合的實例題。</p>'}</div>
+    <p class="small" style="font-family:'Noto Sans TC',sans-serif">${list.length} 題</p>
+    ${items || '<p class="empty">沒有符合的實例題。</p>'}
   </div>`;
   document.getElementById("cq").addEventListener("keydown", e => { if (e.key === "Enter") applyCaseFilter(); });
   document.getElementById("chsel").value = ch;
@@ -577,21 +593,20 @@ function viewCase(id) {
   const [cls, txt] = conf(c.confidence);
   const f = c.full || {conclusion: "", sections: []};
   const law = (c.arts || []).map(n => ART[n]).filter(Boolean).map(a => `<tr>
-      <td class="no"><a href="#/law/${encodeURIComponent(a.no)}">第${esc(a.no)}條</a></td>
-      <td><p>${paras(a.text).replace(/<\/?p>/g, m => m === "<p>" ? "" : "<br>").replace(/<br>$/, "")}</p></td></tr>`).join("");
-  const secs = f.sections.map(s => `<div class="sec"><h3>${esc(s.h)}</h3>${s.p.map(x => `<p>${esc(x)}</p>`).join("")}</div>`).join("");
+      <td class="no"><a href="#/law/${encodeURIComponent(a.no)}">第 ${esc(a.no)} 條</a></td>
+      <td>${paras(a.text)}</td></tr>`).join("");
+  const secs = f.sections.map(s => `<div class="sec"><div class="h">${esc(s.h)}</div><div>${s.p.map(x => `<p>${esc(x)}</p>`).join("")}</div></div>`).join("");
   const bref = (c.book_refs || []).map(b => `<li>pdf ${esc(b.pdf_page)}：${esc(b.note)}</li>`).join("");
   $("#main").innerHTML = `<div class="page">
     <p class="crumb"><a href="#/cases">實例題</a> ／ <a href="#/chapter/${encodeURIComponent(c.chapter_id)}">${esc(c.chapter_id)}</a></p>
     <h1>${esc(c.id)}　${esc(c.title)}</h1>
-    <p class="meta"><span class="tag ${cls}">${txt}</span></p>
+    <p class="case-meta"><span class="tag ${cls}">${txt}</span></p>
 
     <h2>題目</h2>
-    <div class="qtext"><p>${esc(c.facts)}</p>
+    <div class="question"><p>${esc(c.facts)}</p>
       ${(c.questions || []).length ? `<ol>${c.questions.map(q => `<li>${esc(q)}</li>`).join("")}</ol>` : ""}</div>
 
-    <h2>結論</h2>
-    <div class="concl"><p class="lb">本文結論</p><p>${esc(f.conclusion)}</p></div>
+    <div class="conclusion"><p class="k">結論</p><p><span class="hl">${esc(f.conclusion)}</span></p></div>
 
     <h2>完整擬答</h2>
     ${secs}
@@ -605,12 +620,12 @@ function viewCase(id) {
     <h2>答題骨架</h2>
     <ol class="skel">${(c.answer_outline || []).map(x => `<li>${esc(x)}</li>`).join("")}</ol>
 
-    <h2>寫作架構</h2>
+    <h2>寫法</h2>
     <div class="guide">${esc(c.writing_guide || "")}</div>
     <h2>得分要點</h2>
     <ul class="plain">${(c.key_points || []).map(x => `<li>${esc(x)}</li>`).join("")}</ul>
     ${c.exam_tips ? `<h2>考試提醒</h2><p>${esc(c.exam_tips)}</p>` : ""}
-    <p class="small">寫作步驟見<a href="#/method">寫作步驟</a>。</p>
+    <p class="small">完整寫法見<a href="#/method">寫法</a>。</p>
 
     <details><summary>原稿擬答（舊版摘要，供對照）</summary>
       ${(c.model_answer || []).map(p => `<p>${esc(p)}</p>`).join("")}
@@ -634,12 +649,12 @@ function viewMethod() {
     <div class="two">
       <div>
         <h2>七個步驟</h2>
-        <ol class="steps">${steps}</ol>
+        <ol class="plan">${steps}</ol>
       </div>
       <div>
         <h2>答題模板</h2>
         <pre class="tpl" id="tpl">${esc(M.template)}</pre>
-        <p style="margin-top:10px"><button class="tag" style="border:1px solid var(--ink);background:transparent;padding:6px 12px;cursor:pointer" onclick="copyTpl(this)">複製模板</button></p>
+        <button class="copy" onclick="copyTpl(this)">複製模板</button>
         <h2>時間分配</h2>
         <ul class="check">${M.time.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
       </div>
@@ -670,15 +685,15 @@ function viewSearch(q) {
   for (const [cid, ch] of Object.entries(ST.chapters)) for (const r of ch.rules || []) if (r.rule.includes(k)) rules.push({cid, r});
   const topics = ST.topics.filter(t => t.q.includes(k));
   $("#main").innerHTML = `<div class="page">
-    <h1>搜尋：${esc(k)}</h1>
+    <h1>「${esc(k)}」</h1>
     <h2>問題（${topics.length}）</h2>
-    <table class="qtable"><tbody>${topics.map(t => `<tr><td class="q">${esc(t.q)}</td><td>${chips(t.arts)}</td></tr>`).join("") || '<tr><td class="empty">沒有符合的問題。</td></tr>'}</tbody></table>
+    <table class="idx"><tbody>${topics.map(t => `<tr><td class="q">${esc(t.q)}</td><td>${refs(t.arts)}</td></tr>`).join("") || '<tr><td class="empty">沒有符合的問題。</td></tr>'}</tbody></table>
     <h2>規則（${rules.length}）</h2>
-    ${rules.map(x => `<div class="ch-rule"><div>${x.r.arts.map(chip).join(" ")}</div><p>${esc(x.r.rule)}　<a class="small" href="#/chapter/${encodeURIComponent(x.cid)}">${esc(x.cid)}</a></p></div>`).join("") || '<p class="empty">沒有符合的規則。</p>'}
+    ${rules.map(x => `<div class="rule-row"><div>${refs(x.r.arts)}</div><p>${esc(x.r.rule)}　<a class="small" href="#/chapter/${encodeURIComponent(x.cid)}">${esc(x.cid)}</a></p></div>`).join("") || '<p class="empty">沒有符合的規則。</p>'}
     <h2>條文（${arts.length}${arts.length === 60 ? "，僅列前 60" : ""}）</h2>
-    <table class="law">${arts.map(a => `<tr><td class="no"><a href="#/law/${encodeURIComponent(a.no)}">第${esc(a.no)}條</a></td><td><p>${esc(a.text.split("\n")[0]).slice(0, 160)}</p></td></tr>`).join("") || '<tr><td class="empty">沒有符合的條文。</td></tr>'}</table>
+    <table class="law">${arts.map(a => `<tr><td class="no"><a href="#/law/${encodeURIComponent(a.no)}">第 ${esc(a.no)} 條</a></td><td><p>${esc(a.text.split("\n")[0]).slice(0, 160)}</p></td></tr>`).join("") || '<tr><td class="empty">沒有符合的條文。</td></tr>'}</table>
     <h2>實例題（${cases.length}）</h2>
-    <div class="rows">${cases.map(c => `<a class="row" href="#/case/${encodeURIComponent(c.id)}"><div class="rid">${esc(c.id)}</div><div class="rt">${esc(c.title)}</div><span></span></a>`).join("") || '<p class="empty">沒有符合的實例題。</p>'}</div>
+    ${cases.map(c => `<a class="crow" href="#/case/${encodeURIComponent(c.id)}"><span class="rid">${esc(c.id)}</span><span class="rt">${esc(c.title)}</span><span></span></a>`).join("") || '<p class="empty">沒有符合的實例題。</p>'}
   </div>`;
 }
 
